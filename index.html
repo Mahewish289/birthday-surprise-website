@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Magical Birthday Surprise 💗</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" onclick="toggleMusic()" id="musicButton">🎵 Music</button>
+
+<!-- 1. WELCOME SCREEN -->
+<section id="welcome" class="screen active">
+    <div class="decoration d1">🦋</div>
+    <div class="decoration d2">🌸</div>
+    <div class="decoration d3">✨</div>
+
+    <div class="welcome-card">
+        <div class="small-label">A LITTLE SURPRISE FOR YOU</div>
+        <div class="big-envelope" onclick="openEnvelope()">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter">💌</div>
+            <div class="envelope-front"></div>
+        </div>
+
+        <h1>Hey, Beautiful Soul!</h1>
+        <p>Someone has something special waiting for you...</p>
+        <button class="main-btn" onclick="openEnvelope()">Open Your Surprise 💗</button>
+        <div class="tiny-text">Made with love, just for you</div>
+    </div>
+</section>
+
+<!-- 2. BIRTHDAY CELEBRATION -->
+<section id="birthday" class="screen">
+    <div class="birthday-decor">🎈</div>
+    <div class="birthday-decor right">🎈</div>
+
+    <div class="birthday-content">
+        <div class="tag">TODAY IS YOUR DAY ✨</div>
+        <div class="cake-animation">🎂</div>
+        <h1 class="birthday-heading">Happy Birthday!</h1>
+        <h2 id="friendName">Dear Friend 💕</h2>
+
+        <p class="typing-text" id="typingText"></p>
+
+        <div class="countdown-card">
+            <p>Counting the beautiful moments until your next birthday 🎀</p>
+            <div id="countdown">🎉 Make every moment magical!</div>
+        </div>
+
+        <button class="main-btn" onclick="showScreen('memories')">
+            Explore Our Memories 📸
+        </button>
+    </div>
+</section>
+
+<!-- 3. MEMORY GALLERY -->
+<section id="memories" class="screen">
+    <div class="section-content">
+        <div class="tag">OUR LITTLE WORLD 💗</div>
+        <h1 class="section-title">Memory Lane</h1>
+        <p class="section-subtitle">Every picture tells a beautiful story.</p>
+
+        <div class="photo-gallery">
+            <div class="polaroid">
+                <img src="images/photo1.jpg" alt="Memory one">
+                <p>Our Beautiful Moments 🌷</p>
+            </div>
+
+            <div class="polaroid rotate">
+                <img src="images/photo2.jpg" alt="Memory two">
+                <p>Crazy Together 😂</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="images/photo3.jpg" alt="Memory three">
+                <p>Forever Memories 💕</p>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <h2>Our Friendship Timeline 🌸</h2>
+            <div class="timeline-item">
+                <span>🌱</span>
+                <div>
+                    <h3>The Beginning</h3>
+                    <p>Where our beautiful story started.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span>🌈</span>
+                <div>
+                    <h3>The Crazy Days</h3>
+                    <p>Laughing, sharing and making memories.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span>💖</span>
+                <div>
+                    <h3>Forever Friends</h3>
+                    <p>And the best memories are still ahead!</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="main-btn" onclick="showScreen('letter')">
+            A Letter For You 💌
+        </button>
+    </div>
+</section>
+
+<!-- 4. LETTER -->
+<section id="letter" class="screen">
+    <div class="section-content">
+        <div class="tag">SOMETHING FROM MY HEART 💗</div>
+        <h1 class="section-title">A Little Letter</h1>
+
+        <div class="letter-paper">
+            <div class="letter-icon">🌸</div>
+            <h2>Dear <span id="letterName">Friend</span>,</h2>
+
+            <p id="letterText"></p>
+
+            <p class="letter-sign">With lots of love,</p>
+            <h3>Your Special Friend ❤️</h3>
+        </div>
+
+        <button class="main-btn" onclick="showScreen('quiz')">
+            Let's Play a Little Game 🎮
+        </button>
+    </div>
+</section>
+
+<!-- 5. FRIENDSHIP QUIZ -->
+<section id="quiz" class="screen">
+    <div class="section-content">
+        <div class="tag">JUST FOR FUN 🎀</div>
+        <h1 class="section-title">Friendship Quiz</h1>
+        <p class="section-subtitle">Let's see how well you know our friendship!</p>
+
+        <div class="quiz-card">
+            <div id="questionNumber">Question 1 of 3</div>
+            <h2 id="question">Ready for the quiz?</h2>
+            <div id="answers"></div>
+            <p id="quizFeedback"></p>
+            <button class="main-btn" id="nextQuestion" onclick="nextQuiz()" style="display:none">
+                Next Question ➜
+            </button>
+        </div>
+
+        <button class="main-btn" onclick="showScreen('gift')">
+            Continue to Your Gift 🎁
+        </button>
+    </div>
+</section>
+
+<!-- 6. GIFT -->
+<section id="gift" class="screen">
+    <div class="section-content">
+        <div class="tag">ONE LAST SURPRISE ✨</div>
+        <h1 class="section-title">A Gift For You!</h1>
+        <p class="section-subtitle">Something special is hidden inside...</p>
+
+        <div class="gift-box" id="giftBox" onclick="openGift()">
+            🎁
+        </div>
+
+        <p class="gift-hint">Tap the gift box to open it!</p>
+        <h2 id="giftMessage"></h2>
+
+        <button class="main-btn" onclick="showScreen('finale')">
+            The Grand Finale 🎆
+        </button>
+    </div>
+</section>
+
+<!-- 7. FINALE -->
+<section id="finale" class="screen">
+    <div class="final-content">
+        <div class="final-stars">✨ 🌙 ✨</div>
+        <h1>Keep Shining!</h1>
+        <div class="final-cake">🎂</div>
+        <h2>Happy Birthday Once Again! 💖</h2>
+        <p>May your dreams come true and may your smile never fade.</p>
+        <p>Here's to more laughter, happiness and beautiful memories!</p>
+
+        <button class="main-btn" onclick="celebrate()">Celebrate Again 🎉</button>
+        <button class="secondary-btn" onclick="showScreen('welcome')">Replay Surprise ↻</button>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
